@@ -1,0 +1,61 @@
+
+ .backgroundcolour{
+   background-color: rgb(172, 208, 219);
+ }
+ .mytestbtn{
+
+ }
+ .btn {
+    padding: 14px 30px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: none;
+    border-radius: 30px;
+}
+.skill{
+  display: flex;
+  gap: 10px;
+}
+
+.btna{
+  padding: 20px;
+  margin-right: 1350px;
+    background: linear-gradient(135deg, #66eabc, #e34282);
+    border: none;
+    border-radius: 10px;
+}
+
+
+.projects {
+  background-color: rgb(172, 208, 219);
+    margin-right: 850px;
+    
+}
+
+
+.project-box h2 {
+    
+    font-size: 32px;
+    margin-bottom: 40px;
+    color: #333;
+}
+
+.project-card {
+   background-color: rgb(126, 66, 166);
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  
+}
+
+.project-card h3 {
+    margin-bottom: 10px;
+   
+    font-size: 22px;
+}
+
+.project-card p {
+   
+    line-height: 1.6;
+}
+
