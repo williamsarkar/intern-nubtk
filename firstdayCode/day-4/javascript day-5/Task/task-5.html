@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Filter App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-6">
+
+  <div class="max-w-4xl mx-auto">
+
+    <h1 class="text-3xl font-bold text-center mb-6">
+      Product Filter Application
+    </h1>
+
+    <!-- Search & Filter -->
+    <div class="flex flex-col md:flex-row gap-3 mb-6">
+
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search product..."
+        class="border p-2 rounded w-full"
+        onkeyup="filterProducts()"
+      >
+
+      <select
+        id="categoryFilter"
+        class="border p-2 rounded w-full"
+        onchange="filterProducts()"
+      >
+        <option value="all">All Categories</option>
+        <option value="Laptop">Laptop</option>
+        <option value="Mobile">Mobile</option>
+        <option value="Watch">Watch</option>
+        <option value="Headphone">Headphone</option>
+      </select>
+
+    </div>
+
+    <!-- Product Count -->
+    <p class="mb-4 font-semibold">
+      Total Products Found: <span id="count"></span>
+    </p>
+
+    <!-- Product Grid -->
+    <div id="productContainer" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+  </div>
+
+<script>
+
+  const products = [
+    { name: "MacBook Air", category: "Laptop", price: 1200 },
+    { name: "Dell Inspiron", category: "Laptop", price: 800 },
+    { name: "iPhone 14", category: "Mobile", price: 999 },
+    { name: "Samsung Galaxy S23", category: "Mobile", price: 950 },
+    { name: "Apple Watch", category: "Watch", price: 400 },
+    { name: "Rolex Classic", category: "Watch", price: 5000 },
+    { name: "Sony Headphones", category: "Headphone", price: 150 },
+    { name: "JBL Bass Boost", category: "Headphone", price: 120 }
+  ];
+
+  const productContainer = document.getElementById("productContainer");
+  const countEl = document.getElementById("count");
+
+  function renderProducts(data) {
+
+    productContainer.innerHTML = "";
+
+    data.forEach(product => {
+
+      const div = document.createElement("div");
+
+      div.className =
+        "bg-white p-4 rounded shadow";
+
+      div.innerHTML = `
+        <h2 class="font-bold text-lg">${product.name}</h2>
+        <p class="text-gray-600">Category: ${product.category}</p>
+        <p class="text-green-600 font-semibold">$${product.price}</p>
+      `;
+
+      productContainer.appendChild(div);
+    });
+
+    countEl.textContent = data.length;
+  }
+
+  function filterProducts() {
+
+    const searchValue =
+      document.getElementById("searchInput").value.toLowerCase();
+
+    const category =
+      document.getElementById("categoryFilter").value;
+
+    const filtered = products.filter(product => {
+
+      const matchName =
+        product.name.toLowerCase().includes(searchValue);
+
+      const matchCategory =
+        category === "all" || product.category === category;
+
+      return matchName && matchCategory;
+    });
+
+    renderProducts(filtered);
+  }
+
+  renderProducts(products);
+
+</script>
+
+</body>
+</html>

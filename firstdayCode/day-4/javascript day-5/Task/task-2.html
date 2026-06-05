@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Result Calculator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex justify-center items-center">
+
+  <div class="bg-white p-6 rounded-lg shadow-lg w-full max-w-md">
+    
+    <h1 class="text-3xl font-bold text-center mb-5">
+      Student Result Calculator
+    </h1>
+
+    <div class="space-y-3">
+      <input type="number" id="bangla" placeholder="Bangla Marks" class="w-full border p-2 rounded">
+
+      <input type="number" id="english" placeholder="English Marks" class="w-full border p-2 rounded">
+
+      <input type="number" id="math" placeholder="Math Marks" class="w-full border p-2 rounded">
+
+      <input type="number" id="science" placeholder="Science Marks" class="w-full border p-2 rounded">
+
+      <input type="number" id="ict" placeholder="ICT Marks" class="w-full border p-2 rounded">
+
+      <button onclick="calculateResult()"
+        class="bg-blue-500 hover:bg-blue-600 text-white w-full py-2 rounded">
+        Calculate Result
+      </button>
+    </div>
+
+    <div id="result" class="mt-5 hidden">
+      <div class="bg-gray-100 p-4 rounded">
+        <h2 class="text-xl font-bold mb-3">Result Card</h2>
+
+        <p>Total Marks: <span id="total"></span></p>
+        <p>Average: <span id="average"></span></p>
+        <p>Grade: <span id="grade"></span></p>
+        <p>Status: <span id="status"></span></p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+
+    function getGrade(avg) {
+
+      if (avg >= 80) return "A+";
+      else if (avg >= 70) return "A";
+      else if (avg >= 60) return "A-";
+      else if (avg >= 50) return "B";
+      else if (avg >= 40) return "C";
+      else if (avg >= 33) return "D";
+      else return "F";
+    }
+
+    function calculateResult() {
+
+      const bangla = Number(document.getElementById("bangla").value);
+      const english = Number(document.getElementById("english").value);
+      const math = Number(document.getElementById("math").value);
+      const science = Number(document.getElementById("science").value);
+      const ict = Number(document.getElementById("ict").value);
+
+      const marks = [bangla, english, math, science, ict];
+
+      const total = marks.reduce((sum, mark) => sum + mark, 0);
+
+      const average = total / 5;
+
+      const grade = getGrade(average);
+
+      const pass = marks.every(mark => mark >= 33);
+
+      document.getElementById("total").innerText = total;
+      document.getElementById("average").innerText = average.toFixed(2);
+      document.getElementById("grade").innerText = grade;
+      document.getElementById("status").innerText =
+        pass ? "Pass ✅" : "Fail ❌";
+
+      document.getElementById("result").classList.remove("hidden");
+    }
+
+  </script>
+
+</body>
+</html>

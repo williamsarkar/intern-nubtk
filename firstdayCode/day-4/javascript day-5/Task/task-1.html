@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List App</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex justify-center items-center">
+
+  <div class="bg-white p-6 rounded-lg shadow-lg w-full max-w-md">
+
+    <h1 class="text-3xl font-bold text-center mb-4">
+      To-Do List
+    </h1>
+
+    <div class="flex gap-2 mb-4">
+      <input
+        type="text"
+        id="taskInput"
+        placeholder="Enter task..."
+        class="border p-2 flex-1 rounded"
+      />
+
+      <button
+        id="addBtn"
+        class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+      >
+        Add
+      </button>
+    </div>
+
+    <div class="mb-4">
+      <p>Total Tasks: <span id="totalCount">0</span></p>
+      <p>Completed Tasks: <span id="completedCount">0</span></p>
+    </div>
+
+    <ul id="taskList" class="space-y-2"></ul>
+
+  </div>
+
+  <script>
+
+    let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+    const taskInput = document.getElementById("taskInput");
+    const addBtn = document.getElementById("addBtn");
+    const taskList = document.getElementById("taskList");
+    const totalCount = document.getElementById("totalCount");
+    const completedCount = document.getElementById("completedCount");
+
+    function saveTasks() {
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+    }
+
+    function updateCounts() {
+      totalCount.textContent = tasks.length;
+
+      const completed = tasks.filter(
+        task => task.completed
+      ).length;
+
+      completedCount.textContent = completed;
+    }
+
+    function renderTasks() {
+
+      taskList.innerHTML = "";
+
+      tasks.forEach((task, index) => {
+
+        const li = document.createElement("li");
+
+        li.className =
+          "flex justify-between items-center bg-gray-100 p-2 rounded";
+
+        li.innerHTML = `
+          <span class="${
+            task.completed ? 'line-through text-gray-500' : ''
+          }">
+            ${task.text}
+          </span>
+
+          <div class="space-x-2">
+
+            <button
+              onclick="toggleTask(${index})"
+              class="bg-green-500 text-white px-2 py-1 rounded"
+            >
+              ✓
+            </button>
+
+            <button
+              onclick="deleteTask(${index})"
+              class="bg-red-500 text-white px-2 py-1 rounded"
+            >
+              ✕
+            </button>
+
+          </div>
+        `;
+
+        taskList.appendChild(li);
+      });
+
+      updateCounts();
+      saveTasks();
+    }
+
+    function addTask() {
+
+      const text = taskInput.value.trim();
+
+      if (text === "") {
+        alert("Please enter a task");
+        return;
+      }
+
+      tasks.push({
+        text: text,
+        completed: false
+      });
+
+      taskInput.value = "";
+
+      renderTasks();
+    }
+
+    function toggleTask(index) {
+      tasks[index].completed =
+        !tasks[index].completed;
+
+      renderTasks();
+    }
+
+    function deleteTask(index) {
+      tasks.splice(index, 1);
+
+      renderTasks();
+    }
+
+    addBtn.addEventListener("click", addTask);
+
+    taskInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        addTask();
+      }
+    });
+
+    renderTasks();
+
+  </script>
+
+</body>
+</html>

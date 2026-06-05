@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Quiz App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex justify-center items-center">
+
+  <div class="bg-white p-6 rounded-lg shadow-lg w-full max-w-md">
+
+    <h1 class="text-2xl font-bold text-center mb-4">
+      Digital Quiz App
+    </h1>
+
+    <div id="quizBox">
+
+      <h2 id="question" class="text-lg font-semibold mb-4"></h2>
+
+      <div id="options" class="space-y-2"></div>
+
+      <button
+        onclick="nextQuestion()"
+        class="mt-4 bg-blue-500 hover:bg-blue-600 text-white w-full py-2 rounded"
+      >
+        Next
+      </button>
+
+    </div>
+
+    <div id="resultBox" class="hidden text-center">
+      <h2 class="text-2xl font-bold mb-3">Your Result</h2>
+      <p class="text-lg">Score: <span id="score"></span></p>
+    </div>
+
+  </div>
+
+<script>
+
+  const questions = [
+    {
+      question: "What does DOM stand for?",
+      options: [
+        "Document Object Model",
+        "Data Object Management",
+        "Document Order Model",
+        "Data Order Method"
+      ],
+      answer: "Document Object Model"
+    },
+    {
+      question: "Which language runs in the browser?",
+      options: [
+        "Java",
+        "C++",
+        "JavaScript",
+        "Python"
+      ],
+      answer: "JavaScript"
+    },
+    {
+      question: "Which tag is used for JavaScript?",
+      options: ["<js>", "<javascript>", "<script>", "<code>"],
+      answer: "<script>"
+    },
+    {
+      question: "CSS stands for?",
+      options: [
+        "Cascading Style Sheets",
+        "Computer Style System",
+        "Creative Style Sheet",
+        "Color Style System"
+      ],
+      answer: "Cascading Style Sheets"
+    },
+    {
+      question: "HTML stands for?",
+      options: [
+        "Hyper Text Markup Language",
+        "High Text Machine Language",
+        "Hyper Tool Multi Language",
+        "Home Text Mark Language"
+      ],
+      answer: "Hyper Text Markup Language"
+    }
+  ];
+
+  let currentIndex = 0;
+  let score = 0;
+  let selectedAnswer = "";
+
+  const questionEl = document.getElementById("question");
+  const optionsEl = document.getElementById("options");
+  const quizBox = document.getElementById("quizBox");
+  const resultBox = document.getElementById("resultBox");
+
+  function loadQuestion() {
+
+    const q = questions[currentIndex];
+
+    questionEl.textContent = q.question;
+    optionsEl.innerHTML = "";
+
+    q.options.forEach(opt => {
+
+      const btn = document.createElement("button");
+
+      btn.className =
+        "w-full bg-gray-100 p-2 rounded hover:bg-gray-200";
+
+      btn.textContent = opt;
+
+      btn.onclick = () => {
+        selectedAnswer = opt;
+      };
+
+      optionsEl.appendChild(btn);
+    });
+  }
+
+  function nextQuestion() {
+
+    if (selectedAnswer === questions[currentIndex].answer) {
+      score++;
+    }
+
+    currentIndex++;
+    selectedAnswer = "";
+
+    if (currentIndex < questions.length) {
+      loadQuestion();
+    } else {
+      showResult();
+    }
+  }
+
+  function showResult() {
+    quizBox.classList.add("hidden");
+    resultBox.classList.remove("hidden");
+    document.getElementById("score").textContent =
+      score + " / " + questions.length;
+  }
+
+  loadQuestion();
+
+</script>
+
+</body>
+</html>
